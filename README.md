@@ -9,7 +9,7 @@ mobilite_grenoble/
 ├── .python-version
 ├── README.md
 ├── Makefile
-│
+|
 ├── src/
 │   ├── kafka/
 │   ├── spark/
