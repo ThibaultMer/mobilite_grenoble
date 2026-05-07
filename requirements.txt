@@ -1,0 +1,31 @@
+# Core Data Processing
+pyspark==3.5.0
+pandas==2.0.3
+numpy==1.24.3
+
+# Kafka & Streaming
+kafka-python==2.0.2
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.21
+
+# API & Data Formats
+requests==2.31.0
+protobuf==3.20.3
+pygtfs==0.2.0
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.3.0
+loguru==0.7.1
+
+# Testing
+pytest==7.4.2
+pytest-cov==4.1.0
+pytest-mock==3.11.1
+
+# Code Quality (dev)
+black==23.9.1
+ruff==0.9.1
+mypy==1.5.1
