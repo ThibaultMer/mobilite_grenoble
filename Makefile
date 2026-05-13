@@ -1,6 +1,8 @@
 .PHONY: help setup docker-up docker-down docker-logs \
-         install-deps kafka-create-topics db-init \
+		 install-deps kafka db-init \
          test clean
+
+LOAD_ENV = set -a; . ./.env; set +a;
 
 help:
 	@echo "Mobilité Grenoble — Available targets:"
@@ -9,11 +11,11 @@ help:
 	@echo "  docker-down        — Stop Docker services"
 	@echo "  docker-logs        — Show Docker logs"
 	@echo "  db-init            — Initialize PostgreSQL schema"
-	@echo "  kafka-create-topics— Create Kafka topics"
+	@echo "  kafka              — Create Kafka topics"
 	@echo "  test               — Run tests"
 	@echo "  clean              — Clean up (logs, checkpoints, __pycache__)"
 
-setup: install-deps docker-up db-init kafka-create-topics
+setup: install-deps docker-up db-init kafka
 	@echo "✅ Setup complete!"
 
 install-deps:
@@ -23,33 +25,31 @@ install-deps:
 
 docker-up:
 	@echo "🚀 Starting Docker services..."
-	docker-compose up -d
-	@echo "⏳ Waiting for services to be ready..."
-	sleep 10
-	@echo "✅ Services running! Check status with: make docker-logs"
+	docker compose up -d --wait
+	@echo "✅ Services running!"
 
 docker-down:
 	@echo "🛑 Stopping Docker services..."
-	docker-compose down
+	docker compose down
 
 docker-logs:
-	docker-compose logs -f
+	docker compose logs -f
 
 db-init:
 	@echo "🗄️  Initializing PostgreSQL..."
-	docker-compose exec postgres psql -U mobilite_user -d mobilite_grenoble -f /docker-entrypoint-initdb.d/01_raw_layer.sql
+	$(LOAD_ENV) docker compose exec postgres psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -f /docker-entrypoint-initdb.d/01_raw_layer.sql
 
-kafka-create-topics:
+kafka:
 	@echo "📝 Creating Kafka topics..."
-	docker-compose exec kafka kafka-topics --create \
-		--bootstrap-server localhost:9092 \
-		--topic gtfs-static \
+	$(LOAD_ENV) docker compose exec kafka kafka-topics --create \
+		--bootstrap-server "$$KAFKA_BOOTSTRAP" \
+		--topic "$$KAFKA_STATIC_TOPIC" \
 		--partitions 1 \
 		--replication-factor 1 \
 		--if-not-exists
-	docker-compose exec kafka kafka-topics --create \
-		--bootstrap-server localhost:9092 \
-		--topic rt-updates \
+	$(LOAD_ENV) docker compose exec kafka kafka-topics --create \
+		--bootstrap-server "$$KAFKA_BOOTSTRAP" \
+		--topic "$$KAFKA_RT_TOPIC" \
 		--partitions 3 \
 		--replication-factor 1 \
 		--if-not-exists
@@ -57,6 +57,7 @@ kafka-create-topics:
 
 test:
 	@echo "🧪 Running tests..."
+	$(LOAD_ENV) \
 	pytest tests/ -v --cov=src
 
 clean:

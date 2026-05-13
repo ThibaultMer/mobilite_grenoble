@@ -13,7 +13,7 @@ sqlalchemy==2.0.21
 # API & Data Formats
 requests==2.31.0
 protobuf==3.20.3
-pygtfs==0.2.0
+pygtfs==0.1.11
 
 # Utilities
 python-dotenv==1.0.0

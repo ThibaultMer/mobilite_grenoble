@@ -19,4 +19,4 @@ __pycache__/
 
 # Logs & outputs
 *.log
-data/outputs/
+data

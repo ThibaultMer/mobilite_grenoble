@@ -6,7 +6,7 @@
 
 -- Routes (lignes de bus/tram) — from routes.txt
 CREATE TABLE IF NOT EXISTS raw_routes (
-    id_ligne VARCHAR(255) NOT NULL, -- agency_id:route_short_name
+    id_ligne VARCHAR(255), -- agency_id:route_short_name
     agency_id VARCHAR(255),
     route_id VARCHAR(255) NOT NULL,
     network_id VARCHAR(255),
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS raw_shapes (
 
 -- Liste tous les stops pour une ligne en particulier - from https://data.mobilites-m.fr/api/routers/default/index/routes/{id_ligne}/stops
 CREATE TABLE IF NOT EXISTS raw_lines_stops (
-    id_ligne VARCHAR(255) NOT NULL, --from table routes.txt
+    id_ligne VARCHAR(255), --from table routes.txt
     gtfsId VARCHAR(255) NOT NULL,
     id VARCHAR(255) NOT NULL,
     code VARCHAR(255) NOT NULL,
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS raw_lines_stops (
     lon NUMERIC(11, 8) NOT NULL,
     clusterGtfsId VARCHAR(255),
     cluster VARCHAR(255),
-    PRIMARY KEY (id_ligne, gtfsId)
+    PRIMARY KEY (gtfsId)
 );
 
 
