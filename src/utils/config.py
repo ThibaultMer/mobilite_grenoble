@@ -14,7 +14,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 LOG_DIR = DATA_DIR / "ingestion_logs"
 
-GTFS_URL = os.getenv("GTFS_URL")
+GTFS_URL = os.getenv("GTFS_URL", "https://data.mobilites-m.fr/api/gtfs/SEM")
 GTFS_CACHE_PATH = RAW_DIR / "gtfs_sem.zip"
 
 POSTGRES_HOST = os.getenv("POSTGRES_HOST")
